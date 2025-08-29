@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD de Registro de Alumnos</title>
+    <link rel="stylesheet" href="Assets/css/style.css">
+    <!--Link del awesome-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/fontawesome.min.css" crossorigin="anonymous" />
+    <!--Google Fonts-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nata+Sans:wght@100..900&display=swap" rel="stylesheet">
+    <!--Icono lui-->
+    <link rel="shurtcut icon" href="">
+    
+
+</head>
+    <!-- Firebase App ( Firebase SDK) -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <!-- Firebase Firestore -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+    <script>
+    const firebaseConfig = {
+  apiKey: "AIzaSyDxmPXo_SEH5R2XfFbDdTY4uvr9fytLIlc",
+  authDomain: "examen-49abb.firebaseapp.com",
+  projectId: "examen-49abb",
+  storageBucket: "examen-49abb.firebasestorage.app",
+  messagingSenderId: "59191933919",
+  appId: "1:59191933919:web:c16349484ddfd367eb226a",
+  measurementId: "G-F78HDLQR2Q"
+};
+
+        // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+    </script>
+
+<body>
+    <div class="crud-container">
+        <h1>Ingrese un nuevo Alumno</h1>
+
+        <form id="crud-form">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" placeholder="Nombre del Alumno">
+
+            <label for="edad">Edad</label>
+            <input type="text" id="edad" placeholder="Edad del Alumno">
+
+            <label for="curso">Curso</label>
+            <input type="text" id="curso" placeholder="Curso del Alumno">
+
+            <label for="seccion">Seccion</label>
+            <input type="text" id="seccion" placeholder="Sección del Alumno">
+
+            <label for="correo">Correo</label>
+            <input type="text" id="correo" placeholder="Correo del Alumno">
+
+            <label for="promedio">Promedio</label>
+            <input type="text" id="promedio" placeholder="Promedio del Alumno">
+
+            <button type="submit">Guardar</button>
+            <button id="cancel" type="button">Cancelar</button>
+        </form>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Edad</th>
+                    <th>Curso</th>
+                    <th>Sección</th>
+                    <th>Correo</th>
+                    <th>Promedio</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody class="table-data-alumnos">
+                <!-- Aquí se mostrarán los registros de alumnos -->
+            </tbody>
+        </table>
+    </div>
+
+    <script src="Assets/js/app.js"></script>
+</body>
+</html>
